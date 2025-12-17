@@ -1,0 +1,33 @@
+{% extends 'voluntarios/base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">{% if voluntario %}Editar{% else %}Nuevo{% endif %} Voluntario</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Nombre Completo</label>
+                        <input type="text" class="form-control" name="nombre" value="{{ voluntario.nombre|default:'' }}" required placeholder="Ej: Juan Pérez">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Correo Electrónico</label>
+                        <input type="email" class="form-control" name="email" value="{{ voluntario.email|default:'' }}" required placeholder="ejemplo@correo.com">
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Teléfono</label>
+                        <input type="text" class="form-control" name="telefono" value="{{ voluntario.telefono|default:'' }}" placeholder="+56 9 1234 5678">
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">Guardar Voluntario</button>
+                        <a href="{% url 'lista_voluntarios' %}" class="btn btn-outline-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

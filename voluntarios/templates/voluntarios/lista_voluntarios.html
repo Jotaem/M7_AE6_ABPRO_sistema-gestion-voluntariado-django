@@ -1,0 +1,35 @@
+{% extends 'voluntarios/base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-people-fill text-primary"></i> Listado de Voluntarios</h2>
+    <a href="{% url 'crear_voluntario' %}" class="btn btn-primary"><i class="bi bi-person-plus-fill"></i> Nuevo Voluntario</a>
+</div>
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr><th>Nombre</th><th>Email</th><th>Teléfono</th><th>Registro</th><th>Eventos</th><th class="text-end">Acciones</th></tr>
+                </thead>
+                <tbody>
+                    {% for v in voluntarios %}
+                    <tr>
+                        <td class="fw-bold">{{ v.nombre }}</td>
+                        <td>{{ v.email }}</td>
+                        <td>{{ v.telefono|default:"-" }}</td>
+                        <td>{{ v.fecha_registro|date:"d M Y" }}</td>
+                        <td><span class="badge bg-info rounded-pill">{{ v.eventos.count }}</span></td>
+                        <td class="text-end">
+                            <a href="{% url 'editar_voluntario' v.id %}" class="btn btn-sm btn-outline-warning" title="Editar"><i class="bi bi-pencil-fill"></i></a>
+                            <a href="{% url 'eliminar_voluntario' v.id %}" class="btn btn-sm btn-outline-danger" title="Eliminar"><i class="bi bi-trash-fill"></i></a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="6" class="text-center py-4 text-muted">No hay voluntarios registrados aún.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
